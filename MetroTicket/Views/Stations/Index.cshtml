@@ -1,0 +1,149 @@
+@model List<Station>
+@using MetroTicket.Enums
+@using System.ComponentModel.DataAnnotations
+@using System.Reflection
+
+@{
+    ViewData["Title"] = "রুট বেছে নিন";
+}
+
+<link rel="stylesheet" href="~/css/metro-route.css" asp-append-version="true" />
+
+<div class="container my-4">
+    <div class="row g-4">
+        <!-- Left Side: Route Selection -->
+        <div class="col-lg-7">
+            <div class="metro-card">
+                <h4 class="fw-bold mb-1">রুট বেছে নিন</h4>
+                <p class="text-muted small mb-3">
+                    প্রথম যে station বেছে নেবেন সেটা <strong>যাত্রা শুরু</strong>, দ্বিতীয়টা <strong>গন্তব্য</strong>। দুই দিকেই যাওয়া যায়।
+                </p>
+
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-4 small">
+                    <span><span class="legend-badge badge-source">শুরু</span> যাত্রা শুরু</span>
+                    <span><span class="legend-badge badge-dest">গন্তব্য</span> গন্তব্য</span>
+                    <span class="text-muted">৳ = শুরুর station থেকে ভাড়া</span>
+                </div>
+
+                @if (Model == null || Model.Count == 0)
+                {
+                    <div class="alert alert-info mb-0">কোনো স্টেশন পাওয়া যায়নি।</div>
+                }
+                else
+                {
+                    <div id="stationRouteList">
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var st = Model[i];
+                            <div class="station-item-wrapper">
+                                <div class="station-row"
+                                     data-index="@i"
+                                     data-id="@st.Id"
+                                     data-name-en="@st.NameEn"
+                                     data-name-bn="@st.NameBn"
+                                     data-distance="@st.DistanceKm">
+                                    <div class="station-track-left">
+                                        <span class="station-node"></span>
+                                        <div>
+                                            <div class="station-bn">@st.NameBn</div>
+                                            <div class="station-en">@st.NameEn</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="station-status-pill"></span>
+                                        <span class="fare-pill"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Right Side: Journey Summary & Payment Card -->
+        <div class="col-lg-5">
+            <!-- Panel 1: Journey Summary -->
+            <div class="metro-card" id="journeySummaryPanel">
+                <h4 class="fw-bold mb-3">যাত্রার বিবরণ</h4>
+
+                <div class="summary-row">
+                    <span class="summary-label">যাত্রা শুরু</span>
+                    <span class="summary-value" id="summarySource">—</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">গন্তব্য</span>
+                    <span class="summary-value text-muted" id="summaryDest">বেছে নিন...</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">দিক</span>
+                    <span class="summary-value" id="summaryDirection">—</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">মাঝের station</span>
+                    <span class="summary-value" id="summaryMiddle">—</span>
+                </div>
+
+                <div class="total-fare-box">
+                    <div class="summary-label">মোট ভাড়া</div>
+                    <div class="total-fare-amount" id="summaryTotalFare">
+                        <span style="display:inline-block;width:28px;height:3px;background:#0b6b43;vertical-align:middle;"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+                    <button type="button" class="btn-reset-route" id="btnResetRoute">পুনরায় বাছাই</button>
+                    <button type="button" class="btn-pay-route" id="btnPayRoute" disabled>পেমেন্ট করুন</button>
+                </div>
+            </div>
+
+            <!-- Panel 2: Payment Card (Hidden initially, shows on 'পেমেন্ট করুন' click) -->
+            <div class="metro-card d-none" id="paymentPanel">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <h4 class="fw-bold mb-0" style="color: #0b6b43;">পেমেন্ট</h4>
+                    @* <span class="demo-badge">DEMO</span> *@
+                </div>
+
+                <div class="payment-route-banner mb-4">
+                    <span id="payRouteText" class="fw-medium">— → —</span>
+                    <span id="payRouteFare" class="fw-bold" style="color: #0b6b43; font-size: 18px;">৳ ০</span>
+                </div>
+
+                <p class="text-muted small mb-3">পেমেন্ট মাধ্যম বেছে নিন</p>
+
+                <div class="row g-3 mb-4">
+                    @foreach (var method in Enum.GetValues<PaymentMethod>())
+                    {
+                        var intVal = (int)method;
+                        var displayAttr = method.GetType()
+                            .GetMember(method.ToString())[0]
+                            .GetCustomAttribute<DisplayAttribute>();
+
+                        var title = displayAttr?.Name ?? method.ToString();
+                        var subtitle = displayAttr?.Description ?? "মোবাইল ব্যাংকিং";
+
+                        <div class="col-6">
+                            <button type="button"
+                                    class="payment-method-card w-100 payment-option-btn"
+                                    data-payment-value="@intVal"
+                                    data-payment-name="@title">
+                                <div class="pm-title">@title</div>
+                                <div class="pm-subtitle">@subtitle</div>
+                            </button>
+                        </div>
+                    }
+                </div>
+
+                <button type="button" class="btn-reset-route px-4" id="btnBackToSummary">ফিরে যান</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/metro-route.js" asp-append-version="true"></script>
+}

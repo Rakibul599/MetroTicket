@@ -1,0 +1,237 @@
+﻿.metro-card {
+    background: #ffffff;
+    border: 1px solid #e3ebe6;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.legend-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.badge-source {
+    background-color: #0b6b43;
+}
+
+.badge-dest {
+    background-color: #198754;
+}
+
+.station-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    position: relative;
+}
+
+    .station-row:hover {
+        background-color: #f3f9f6;
+    }
+
+.station-track-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+}
+
+/* Vertical metro line */
+.station-item-wrapper:not(:last-child) .station-node::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 16px;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 46px;
+    background-color: #28a76b;
+    z-index: 0;
+}
+
+.station-node {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid #198754;
+    background-color: #ffffff;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.station-row.is-source .station-node {
+    width: 22px;
+    height: 22px;
+    border-width: 5px;
+    border-color: #0b6b43;
+    box-shadow: 0 0 0 4px rgba(11, 107, 67, 0.16);
+}
+
+.station-row.is-dest .station-node {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.station-bn {
+    font-size: 17px;
+    font-weight: 700;
+    color: #14261d;
+    line-height: 1.25;
+}
+
+.station-en {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.station-status-pill {
+    display: none;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.station-row.is-source .station-status-pill {
+    display: inline-block;
+    background-color: #0b6b43;
+}
+
+.station-row.is-dest .station-status-pill {
+    display: inline-block;
+    background-color: #198754;
+}
+
+.fare-pill {
+    display: none;
+    border: 1.5px solid #28a76b;
+    color: #0b6b43;
+    background-color: #f4fbf7;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 56px;
+    text-align: center;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef2f0;
+}
+
+.summary-label {
+    color: #5c6b64;
+    font-size: 15px;
+}
+
+.summary-value {
+    font-weight: 700;
+    font-size: 16px;
+    color: #14261d;
+}
+
+.total-fare-box {
+    text-align: center;
+    padding: 20px 0 10px;
+}
+
+.total-fare-amount {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0b6b43;
+    margin-top: 6px;
+}
+
+.btn-reset-route {
+    border: 1.5px solid #198754;
+    color: #0b6b43;
+    background: #fff;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 10px;
+}
+
+    .btn-reset-route:hover {
+        background: #f2faf5;
+        color: #0b6b43;
+    }
+
+.btn-pay-route {
+    background-color: #9cb5a8;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 10px;
+    flex: 1;
+}
+
+    .btn-pay-route.ready {
+        background-color: #0b6b43;
+        cursor: pointer;
+    }
+
+/* Payment Panel Styles */
+.demo-badge {
+    background-color: #fef3c7;
+    color: #b45309;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+}
+
+.payment-route-banner {
+    background-color: #eaf5ef;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #14261d;
+    font-size: 15px;
+}
+
+.payment-method-card {
+    background: #ffffff;
+    border: 1.5px solid #dce6e0;
+    border-radius: 14px;
+    padding: 22px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+    .payment-method-card:hover {
+        border-color: #0b6b43;
+        background-color: #f4fbf7;
+        transform: translateY(-1px);
+    }
+
+    .payment-method-card .pm-title {
+        font-size: 20px;
+        font-weight: 800;
+        color: #111827;
+        margin-bottom: 2px;
+    }
+
+    .payment-method-card .pm-subtitle {
+        font-size: 13px;
+        color: #6b7280;
+    }
