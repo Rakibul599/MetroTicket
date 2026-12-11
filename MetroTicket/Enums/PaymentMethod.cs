@@ -1,10 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace MetroTicket.Enums;
 
 public enum PaymentMethod
 {
+    [Display(Name = "bKash", Description = "মোবাইল ব্যাংকিং")]
     Bkash = 1,
 
+    [Display(Name = "Nagad", Description = "মোবাইল ব্যাংকিং")]
     Nagad = 2
 }

@@ -1,10 +1,14 @@
 @model List<Station>
 @using MetroTicket.Enums
 @using System.ComponentModel.DataAnnotations
+@using System.Globalization
 @using System.Reflection
 
 @{
     ViewData["Title"] = "রুট বেছে নিন";
+    var minFare = ViewBag.MinimumFare is decimal mf ? mf : 20m;
+    var perKmRate = ViewBag.PerKmRate is decimal pkr ? pkr : 5m;
+    var errorMessage = ViewBag.ErrorMessage as string;
 }
 
 <link rel="stylesheet" href="~/css/metro-route.css" asp-append-version="true" />
@@ -25,13 +29,19 @@
                     <span class="text-muted">৳ = শুরুর station থেকে ভাড়া</span>
                 </div>
 
-                @if (Model == null || Model.Count == 0)
+                @if (!string.IsNullOrEmpty(errorMessage))
+                {
+                    <div class="alert alert-danger mb-0" role="alert">@errorMessage</div>
+                }
+                else if (Model == null || Model.Count == 0)
                 {
                     <div class="alert alert-info mb-0">কোনো স্টেশন পাওয়া যায়নি।</div>
                 }
                 else
                 {
-                    <div id="stationRouteList">
+                    <div id="stationRouteList"
+                         data-min-fare="@minFare.ToString(CultureInfo.InvariantCulture)"
+                         data-per-km-rate="@perKmRate.ToString(CultureInfo.InvariantCulture)">
                         @for (int i = 0; i < Model.Count; i++)
                         {
                             var st = Model[i];
@@ -41,7 +51,7 @@
                                      data-id="@st.Id"
                                      data-name-en="@st.NameEn"
                                      data-name-bn="@st.NameBn"
-                                     data-distance="@st.DistanceKm">
+                                     data-distance="@st.DistanceKm.ToString(CultureInfo.InvariantCulture)">
                                     <div class="station-track-left">
                                         <span class="station-node"></span>
                                         <div>
@@ -139,6 +149,74 @@
                 </div>
 
                 <button type="button" class="btn-reset-route px-4" id="btnBackToSummary">ফিরে যান</button>
+            </div>
+
+            <!-- Panel 3: Payment Confirmation Card (Shows on payment method click) -->
+            <div class="metro-card d-none" id="paymentConfirmPanel" data-book-url="@Url.Action("Book", "BookTickets")">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <h4 class="fw-bold mb-0" style="color: #0b6b43;">পেমেন্ট</h4>
+                    <!-- <span class="demo-badge">DEMO</span> -->
+                </div>
+
+                <div class="payment-route-banner mb-3">
+                    <span id="confirmRouteText" class="fw-medium">— → —</span>
+                    <span id="confirmRouteFare" class="fw-bold" style="color: #0b6b43; font-size: 18px;">৳ ০</span>
+                </div>
+
+                <p class="mb-4 payment-method-line">
+                    <span class="text-muted">পেমেন্ট মাধ্যম:</span>
+                    <strong id="confirmPaymentMethodName">—</strong>
+                </p>
+
+                <div class="alert alert-danger py-2 px-3 small d-none mb-3" id="paymentErrorBox" role="alert"></div>
+
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn-reset-route px-4" id="btnCancelPayment">বাতিল</button>
+                    <button type="button" class="btn-pay-route ready" id="btnConfirmPay">৳ ০ পরিশোধ করুন</button>
+                </div>
+            </div>
+
+            <!-- Panel 4: E-Ticket Card (Shows after successful payment) -->
+            <div class="metro-card d-none" id="eticketPanel">
+                <h4 class="fw-bold mb-3" style="color: #0b6b43;">ই-টিকিট</h4>
+
+                <div class="eticket-success-banner mb-3" id="ticketSuccessMessage">
+                    ✓ পেমেন্ট সফল হয়েছে। আপনার টিকিট তৈরি হয়েছে।
+                </div>
+
+                <div class="eticket-box mb-3">
+                    <div class="eticket-header">মেট্রো রেল · ই-টিকিট</div>
+                    <div class="eticket-body">
+                        <div class="eticket-row">
+                            <span class="eticket-label">যাত্রা শুরু</span>
+                            <span class="eticket-value" id="ticketOrigin">—</span>
+                        </div>
+                        <div class="eticket-row">
+                            <span class="eticket-label">গন্তব্য</span>
+                            <span class="eticket-value" id="ticketDest">—</span>
+                        </div>
+                        <div class="eticket-row">
+                            <span class="eticket-label">ভাড়া</span>
+                            <span class="eticket-value" id="ticketFare">৳ ০</span>
+                        </div>
+
+                        <div class="eticket-code-box mt-3">
+                            <div class="eticket-code-label">টিকিট কোড</div>
+                            <div class="eticket-code" id="ticketCode">MRT-000000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 no-print">
+                    <button type="button" class="btn-reset-route d-inline-flex align-items-center justify-content-center gap-2" id="btnPrintTicket">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1"/>
+                            <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
+                        </svg>
+                        <span>টিকিট প্রিন্ট</span>
+                    </button>
+                    <button type="button" class="btn-pay-route ready" id="btnNewTicket">নতুন টিকিট</button>
+                </div>
             </div>
         </div>
     </div>

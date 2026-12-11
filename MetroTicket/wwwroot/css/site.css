@@ -29,3 +29,23 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.metro-navbar {
+  background-color: #0b6b43;
+  padding: 14px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.metro-navbar-brand {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.metro-navbar-brand:hover,
+.metro-navbar-brand:focus {
+  color: #ffffff;
+  text-decoration: none;
+}

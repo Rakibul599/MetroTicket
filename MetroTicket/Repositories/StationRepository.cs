@@ -1,3 +1,4 @@
+using System.Data;
 using MetroTicket.Data;
 using MetroTicket.Models;
 using Microsoft.Data.SqlClient;
@@ -24,20 +25,80 @@ namespace MetroTicket.Repositories
 
             while (await reader.ReadAsync())
             {
-                stations.Add(new Station
-                {
-                    Id = reader.GetInt32(reader.GetOrdinal("id")),
-                    NameEn = reader.GetString(reader.GetOrdinal("nameEn")),
-                    NameBn = reader.GetString(reader.GetOrdinal("nameBn")),
-                    DistanceKm = reader.GetDecimal(reader.GetOrdinal("distanceKm")),
-                    Status = reader.GetBoolean(reader.GetOrdinal("status")),
-                    Version = reader.GetInt32(reader.GetOrdinal("version")),
-                    CreationTime = reader.GetDateTime(reader.GetOrdinal("creationTime")),
-                    ModificationTime = reader.GetDateTime(reader.GetOrdinal("modificationTime"))
-                });
+                stations.Add(MapStation(reader));
             }
 
             return stations;
+        }
+
+        public async Task<Station?> GetStationByIdAsync(int id)
+        {
+            const string sql = @"select id, nameEn, nameBn, distanceKm, status, version, creationTime, modificationTime from dbo.Stations where id = @Id and status = 1";
+            await using var connection = _connectionFactory.CreateConnection();
+            await connection.OpenAsync();
+            await using var command = new SqlCommand(sql, connection);
+            command.Parameters.AddWithValue("@Id", id);
+            await using var reader = await command.ExecuteReaderAsync();
+
+            if (await reader.ReadAsync())
+            {
+                return MapStation(reader);
+            }
+
+            return null;
+        }
+
+        public async Task<Station> CreateAsync(Station station)
+        {
+            const string sql = @"
+                INSERT INTO dbo.Stations
+                    (nameEn, nameBn, distanceKm, status, version, creationTime, modificationTime)
+                OUTPUT
+                    INSERTED.id,
+                    INSERTED.nameEn,
+                    INSERTED.nameBn,
+                    INSERTED.distanceKm,
+                    INSERTED.status,
+                    INSERTED.version,
+                    INSERTED.creationTime,
+                    INSERTED.modificationTime
+                VALUES
+                    (@NameEn, @NameBn, @DistanceKm, @Status, 1, GETDATE(), GETDATE());";
+
+            await using var connection = _connectionFactory.CreateConnection();
+            await connection.OpenAsync();
+            await using var command = new SqlCommand(sql, connection);
+
+            command.Parameters.Add("@NameEn", SqlDbType.NVarChar, 150).Value = station.NameEn;
+            command.Parameters.Add("@NameBn", SqlDbType.NVarChar, 150).Value = station.NameBn;
+            var distParam = command.Parameters.Add("@DistanceKm", SqlDbType.Decimal);
+            distParam.Precision = 6;
+            distParam.Scale = 2;
+            distParam.Value = station.DistanceKm;
+            command.Parameters.Add("@Status", SqlDbType.Bit).Value = station.Status;
+
+            await using var reader = await command.ExecuteReaderAsync();
+            if (!await reader.ReadAsync())
+            {
+                throw new InvalidOperationException("Failed to insert station record.");
+            }
+
+            return MapStation(reader);
+        }
+
+        private static Station MapStation(SqlDataReader reader)
+        {
+            return new Station
+            {
+                Id = reader.GetInt32(reader.GetOrdinal("id")),
+                NameEn = reader.GetString(reader.GetOrdinal("nameEn")),
+                NameBn = reader.GetString(reader.GetOrdinal("nameBn")),
+                DistanceKm = reader.GetDecimal(reader.GetOrdinal("distanceKm")),
+                Status = reader.GetBoolean(reader.GetOrdinal("status")),
+                Version = reader.GetInt32(reader.GetOrdinal("version")),
+                CreationTime = reader.GetDateTime(reader.GetOrdinal("creationTime")),
+                ModificationTime = reader.GetDateTime(reader.GetOrdinal("modificationTime"))
+            };
         }
     }
 }

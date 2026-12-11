@@ -6,7 +6,7 @@ nameEn nvarchar(150) not null,
 nameBn nvarchar(150) not null,
 distanceKm decimal(6,2) not null unique,
 status bit not null default 1,
-version int not null default 1,
+version int not null default 1, 
 creationTime datetime not null default getdate(),
 modificationTime datetime not null default getdate()
 );

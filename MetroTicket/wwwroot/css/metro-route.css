@@ -1,4 +1,4 @@
-﻿.metro-card {
+.metro-card {
     background: #ffffff;
     border: 1px solid #e3ebe6;
     border-radius: 16px;
@@ -38,6 +38,14 @@
         background-color: #f3f9f6;
     }
 
+    .station-row.is-between {
+        background-color: #eaf5ef;
+    }
+
+        .station-row.is-between:hover {
+            background-color: #e1f1e8;
+        }
+
 .station-track-left {
     display: flex;
     align-items: center;
@@ -50,12 +58,16 @@
     content: "";
     position: absolute;
     left: 50%;
-    top: 16px;
+    top: 15px;
     transform: translateX(-50%);
     width: 3px;
-    height: 46px;
+    height: 50px;
     background-color: #28a76b;
     z-index: 0;
+}
+
+.station-row.is-segment-active .station-node::after {
+    background-color: #0b6b43;
 }
 
 .station-node {
@@ -69,17 +81,18 @@
     z-index: 1;
 }
 
-.station-row.is-source .station-node {
-    width: 22px;
-    height: 22px;
-    border-width: 5px;
+.station-row.is-between .station-node {
+    background-color: #cde7d9;
     border-color: #0b6b43;
-    box-shadow: 0 0 0 4px rgba(11, 107, 67, 0.16);
 }
 
+.station-row.is-source .station-node,
 .station-row.is-dest .station-node {
-    background-color: #198754;
-    border-color: #198754;
+    width: 20px;
+    height: 20px;
+    border-width: 0;
+    background-color: #0b6b43;
+    box-shadow: 0 0 0 5px #cde7d9;
 }
 
 .station-bn {
@@ -110,7 +123,9 @@
 
 .station-row.is-dest .station-status-pill {
     display: inline-block;
-    background-color: #198754;
+    background-color: #ffffff;
+    border: 1.5px solid #0b6b43;
+    color: #0b6b43;
 }
 
 .fare-pill {
@@ -124,6 +139,10 @@
     font-weight: 700;
     min-width: 56px;
     text-align: center;
+}
+
+.station-row.is-between .fare-pill {
+    background-color: #ffffff;
 }
 
 .summary-row {
@@ -235,3 +254,104 @@
         font-size: 13px;
         color: #6b7280;
     }
+
+.payment-method-line {
+    font-size: 14px;
+    color: #4b5563;
+}
+
+    .payment-method-line strong {
+        color: #4b5563;
+        font-weight: 700;
+        margin-left: 4px;
+    }
+
+/* E-Ticket Panel Styles */
+.eticket-success-banner {
+    background-color: #eaf5ef;
+    color: #0b6b43;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.eticket-box {
+    border: 2px dashed #0b6b43;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.eticket-header {
+    background-color: #0b6b43;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 18px;
+}
+
+.eticket-body {
+    padding: 14px 18px 18px;
+}
+
+.eticket-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px dashed #d3e2da;
+}
+
+.eticket-label {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.eticket-value {
+    color: #14261d;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.eticket-code-box {
+    background-color: #eaf5ef;
+    border-radius: 12px;
+    padding: 16px 14px;
+    text-align: center;
+}
+
+.eticket-code-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+
+.eticket-code {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #14261d;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media print {
+    header,
+    footer,
+    .col-lg-7,
+    .no-print {
+        display: none !important;
+    }
+
+    .col-lg-5 {
+        width: 100% !important;
+        max-width: 480px !important;
+        margin: 0 auto !important;
+    }
+
+    .metro-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+}

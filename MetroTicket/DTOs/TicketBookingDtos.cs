@@ -1,5 +1,4 @@
-﻿
-using global::MetroTicket.Enums;
+
 using MetroTicket.Enums;
 using System.ComponentModel.DataAnnotations;
 
@@ -28,8 +27,11 @@ public class BookTicketResponse
     public int Id { get; set; }
     public string TicketCode { get; set; } = string.Empty;
     public int OriginStationId { get; set; }
+    public string OriginStationNameBn { get; set; } = string.Empty;
     public int DestinationStationId { get; set; }
+    public string DestinationStationNameBn { get; set; } = string.Empty;
     public int FareAmount { get; set; }
     public int PaymentMethod { get; set; }
+    public DateTime CreationTime { get; set; }
     public string Message { get; set; } = string.Empty;
 }
