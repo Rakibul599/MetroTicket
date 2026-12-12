@@ -331,7 +331,7 @@
                 const data = await response.json().catch(() => null);
 
                 if (!response.ok || !data) {
-                    const errMsg = data?.message || "পেমেন্ট সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।";
+                    const errMsg = data?.message || "Payment could not be completed. Please try again.";
                     throw new Error(errMsg);
                 }
 
@@ -349,7 +349,7 @@
                 showEticketPanel();
             } catch (err) {
                 if (paymentErrorBox) {
-                    paymentErrorBox.textContent = err.message || "পেমেন্ট সম্পন্ন করা যায়নি।";
+                    paymentErrorBox.textContent = err.message || "Payment could not be completed.";
                     paymentErrorBox.classList.remove("d-none");
                 }
                 btnConfirmPay.disabled = false;

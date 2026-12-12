@@ -11,6 +11,9 @@ creationTime datetime not null default getdate(),
 modificationTime datetime not null default getdate()
 );
 
+--alter table Stations drop constraint DF__Stations__status__52593CB8;
+--alter table Stations alter column status int not null;
+
 --INSERT INTO dbo.Stations (nameEn, nameBn, distanceKm)
 --VALUES 
 --    (N'Uttara North', N'উত্তরা উত্তর', 0.00),

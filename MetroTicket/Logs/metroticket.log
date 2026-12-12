@@ -1,0 +1,9 @@
+2026-12-12 15:48:38,290 [10] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-12 16:36:46,309 [62] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-12 16:36:51,254 [62] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-554X32, OriginStationId=4, DestinationStationId=8, FareAmount=30, PaymentMethod=10
+2026-12-12 16:59:04,992 [9] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-12 16:59:13,873 [17] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-12 16:59:19,305 [10] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-6YYVK3, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-12 17:12:23,096 [10] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-12 17:32:59,831 [76] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-12 17:59:18,450 [24] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.

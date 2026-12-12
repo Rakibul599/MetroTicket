@@ -4,6 +4,13 @@ using MetroTicket.Models;
 using Microsoft.Data.SqlClient;
 namespace MetroTicket.Repositories
 {
+    public interface IStationRepository
+    {
+        Task<List<Station>> GetAllStation();
+        Task<Station?> GetStationByIdAsync(int id);
+        Task<bool> ExistsByDistanceKmAsync(decimal distanceKm);
+        Task<Station> CreateAsync(Station station);
+    }
     public class StationRepository:IStationRepository
     {
         private readonly DbConnectionFactory _connectionFactory;
@@ -48,6 +55,22 @@ namespace MetroTicket.Repositories
             return null;
         }
 
+        public async Task<bool> ExistsByDistanceKmAsync(decimal distanceKm)
+        {
+            const string sql = @"SELECT COUNT(1) FROM dbo.Stations WHERE distanceKm = @DistanceKm;";
+            await using var connection = _connectionFactory.CreateConnection();
+            await connection.OpenAsync();
+            await using var command = new SqlCommand(sql, connection);
+
+            var distParam = command.Parameters.Add("@DistanceKm", SqlDbType.Decimal);
+            distParam.Precision = 6;
+            distParam.Scale = 2;
+            distParam.Value = distanceKm;
+
+            var count = Convert.ToInt32(await command.ExecuteScalarAsync());
+            return count > 0;
+        }
+
         public async Task<Station> CreateAsync(Station station)
         {
             const string sql = @"
@@ -75,7 +98,7 @@ namespace MetroTicket.Repositories
             distParam.Precision = 6;
             distParam.Scale = 2;
             distParam.Value = station.DistanceKm;
-            command.Parameters.Add("@Status", SqlDbType.Bit).Value = station.Status;
+            command.Parameters.Add("@Status", SqlDbType.Int).Value = station.Status;
 
             await using var reader = await command.ExecuteReaderAsync();
             if (!await reader.ReadAsync())
@@ -94,7 +117,7 @@ namespace MetroTicket.Repositories
                 NameEn = reader.GetString(reader.GetOrdinal("nameEn")),
                 NameBn = reader.GetString(reader.GetOrdinal("nameBn")),
                 DistanceKm = reader.GetDecimal(reader.GetOrdinal("distanceKm")),
-                Status = reader.GetBoolean(reader.GetOrdinal("status")),
+                Status = Convert.ToBoolean(reader.GetValue(reader.GetOrdinal("status"))),
                 Version = reader.GetInt32(reader.GetOrdinal("version")),
                 CreationTime = reader.GetDateTime(reader.GetOrdinal("creationTime")),
                 ModificationTime = reader.GetDateTime(reader.GetOrdinal("modificationTime"))

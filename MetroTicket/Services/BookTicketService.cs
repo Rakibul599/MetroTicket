@@ -2,13 +2,15 @@ using System.Security.Cryptography;
 using MetroTicket.DTOs;
 using MetroTicket.Enums;
 using MetroTicket.Models;
-using MetroTicket.Options;
 using MetroTicket.Repositories;
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Options;
 
 namespace MetroTicket.Services
 {
+    public interface IBookTicketService
+    {
+        Task<BookTicketResponse> BookTicketAsync(BookTicketRequest request);
+    }
     public class BookTicketService : IBookTicketService
     {
         private const int MaxCodeAttempts = 5;
@@ -16,40 +18,42 @@ namespace MetroTicket.Services
 
         private readonly IBookTicketRepository _bookTicketRepository;
         private readonly IStationRepository _stationRepository;
-        private readonly FareSettings _fareSettings;
+        private readonly decimal _minimumFare;
+        private readonly decimal _perKmRate;
 
         public BookTicketService(
             IBookTicketRepository bookTicketRepository,
             IStationRepository stationRepository,
-            IOptions<FareSettings> fareSettings)
+            IConfiguration configuration)
         {
             _bookTicketRepository = bookTicketRepository;
             _stationRepository = stationRepository;
-            _fareSettings = fareSettings.Value;
+            _minimumFare = configuration.GetValue<decimal?>("FareSettings:MinimumFare") ?? 20m;
+            _perKmRate = configuration.GetValue<decimal?>("FareSettings:PerKmRate") ?? 5m;
         }
 
         public async Task<BookTicketResponse> BookTicketAsync(BookTicketRequest request)
         {
             if (request.OriginStationId == request.DestinationStationId)
             {
-                throw new ArgumentException("যাত্রা শুরু এবং গন্তব্য স্টেশন একই হতে পারবে না।");
+                throw new ArgumentException("Origin and destination stations cannot be the same.");
             }
 
             if (!Enum.IsDefined(typeof(PaymentMethod), request.PaymentMethod))
             {
-                throw new ArgumentException("অবৈধ পেমেন্ট মাধ্যম।");
+                throw new ArgumentException("Invalid payment method.");
             }
 
             var originStation = await _stationRepository.GetStationByIdAsync(request.OriginStationId)
-                ?? throw new ArgumentException("যাত্রা শুরুর স্টেশন পাওয়া যায়নি।");
+                ?? throw new ArgumentException("Origin station was not found.");
 
             var destinationStation = await _stationRepository.GetStationByIdAsync(request.DestinationStationId)
-                ?? throw new ArgumentException("গন্তব্য স্টেশন পাওয়া যায়নি।");
+                ?? throw new ArgumentException("Destination station was not found.");
 
             var calculatedFare = CalculateFare(originStation.DistanceKm, destinationStation.DistanceKm);
             if (calculatedFare <= 0)
             {
-                throw new ArgumentException("ভাড়া হিসাব করা যায়নি।");
+                throw new ArgumentException("Unable to calculate fare amount.");
             }
 
             BookTicket? created = null;
@@ -77,7 +81,7 @@ namespace MetroTicket.Services
 
             if (created == null)
             {
-                throw new InvalidOperationException("টিকিট কোড তৈরি করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+                throw new InvalidOperationException("Failed to generate a unique ticket code. Please try again.");
             }
 
             return new BookTicketResponse
@@ -100,7 +104,7 @@ namespace MetroTicket.Services
             var absKm = Math.Abs(destinationDistanceKm - originDistanceKm);
             if (absKm <= 0m) return 0;
 
-            var rawFare = _fareSettings.MinimumFare + (absKm * _fareSettings.PerKmRate);
+            var rawFare = _minimumFare + (absKm * _perKmRate);
             return (int)(Math.Ceiling(rawFare / 10m) * 10m);
         }
 

@@ -5,6 +5,10 @@ using Microsoft.Data.SqlClient;
 
 namespace MetroTicket.Repositories
 {
+    public interface IBookTicketRepository
+    {
+        Task<BookTicket> CreateAsync(BookTicket ticket);
+    }
     public class BookTicketRepository : IBookTicketRepository
     {
         private readonly DbConnectionFactory _connectionFactory;
@@ -49,7 +53,7 @@ namespace MetroTicket.Repositories
 
             return new BookTicket
             {
-                Id = reader.GetInt32(reader.GetOrdinal("id")),
+                Id = Convert.ToInt64(reader.GetValue(reader.GetOrdinal("id"))),
                 TicketCode = reader.GetString(reader.GetOrdinal("ticketCode")),
                 OriginStationId = reader.GetInt32(reader.GetOrdinal("originStationId")),
                 DestinationStationId = reader.GetInt32(reader.GetOrdinal("destinationStationId")),

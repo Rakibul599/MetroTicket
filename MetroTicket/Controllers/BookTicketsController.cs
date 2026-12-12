@@ -1,3 +1,4 @@
+using log4net;
 using MetroTicket.DTOs;
 using MetroTicket.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -6,6 +7,7 @@ namespace MetroTicket.Controllers
 {
     public class BookTicketsController : Controller
     {
+        private static readonly ILog _logger = LogManager.GetLogger(typeof(BookTicketsController));
         private readonly IBookTicketService _bookTicketService;
 
         public BookTicketsController(IBookTicketService bookTicketService)
@@ -21,24 +23,15 @@ namespace MetroTicket.Controllers
                 var firstError = ModelState.Values
                     .SelectMany(v => v.Errors)
                     .Select(e => e.ErrorMessage)
-                    .FirstOrDefault() ?? "সঠিক তথ্য দিন।";
+                    .FirstOrDefault() ?? "Invalid booking request data.";
 
+                _logger.Warn($"Invalid ticket booking request payload: {firstError}");
                 return BadRequest(new { message = firstError });
             }
 
-            try
-            {
-                var response = await _bookTicketService.BookTicketAsync(request);
-                return Ok(response);
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(new { message = ex.Message });
-            }
-            catch (Exception)
-            {
-                return StatusCode(500, new { message = "টিকিট বুকিং সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।" });
-            }
+            var response = await _bookTicketService.BookTicketAsync(request);
+            _logger.Info($"Ticket booked successfully. TicketCode={response.TicketCode}, OriginStationId={response.OriginStationId}, DestinationStationId={response.DestinationStationId}, FareAmount={response.FareAmount}, PaymentMethod={response.PaymentMethod}");
+            return Json(response);
         }
     }
 }

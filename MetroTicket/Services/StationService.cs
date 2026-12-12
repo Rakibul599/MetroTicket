@@ -1,10 +1,15 @@
 using MetroTicket.DTOs;
 using MetroTicket.Models;
 using MetroTicket.Repositories;
-using Microsoft.Data.SqlClient;
 
 namespace MetroTicket.Services
 {
+    public interface IStationService
+    {
+        Task<List<Station>> GetAllStationsAsync();
+        Task<Station> CreateStationAsync(CreateStationRequest request);
+    }
+
     public class StationService : IStationService
     {
         private readonly IStationRepository _stationRepository;
@@ -29,22 +34,22 @@ namespace MetroTicket.Services
                 throw new ArgumentException("Station English and Bangla names are required.");
             }
 
+            var distanceKm = Math.Round(request.DistanceKm, 2, MidpointRounding.AwayFromZero);
+
+            if (await _stationRepository.ExistsByDistanceKmAsync(distanceKm))
+            {
+                throw new InvalidOperationException($"A station with distance {distanceKm} km already exists.");
+            }
+
             var station = new Station
             {
                 NameEn = nameEn,
                 NameBn = nameBn,
-                DistanceKm = Math.Round(request.DistanceKm, 2, MidpointRounding.AwayFromZero),
+                DistanceKm = distanceKm,
                 Status = request.Status
             };
 
-            try
-            {
-                return await _stationRepository.CreateAsync(station);
-            }
-            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
-            {
-                throw new InvalidOperationException($"A station with distance {station.DistanceKm} km already exists.");
-            }
+            return await _stationRepository.CreateAsync(station);
         }
     }
 }

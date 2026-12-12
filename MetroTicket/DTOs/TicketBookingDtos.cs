@@ -24,7 +24,7 @@ public class BookTicketRequest
 
 public class BookTicketResponse
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
     public string TicketCode { get; set; } = string.Empty;
     public int OriginStationId { get; set; }
     public string OriginStationNameBn { get; set; } = string.Empty;
