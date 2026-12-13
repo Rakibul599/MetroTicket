@@ -25,13 +25,13 @@ public class BookTicketRequest
 public class BookTicketResponse
 {
     public long Id { get; set; }
-    public string TicketCode { get; set; } = string.Empty;
+    public string? TicketCode { get; set; } 
     public int OriginStationId { get; set; }
-    public string OriginStationNameBn { get; set; } = string.Empty;
+    public string? OriginStationNameBn { get; set; } 
     public int DestinationStationId { get; set; }
     public string DestinationStationNameBn { get; set; } = string.Empty;
     public int FareAmount { get; set; }
     public int PaymentMethod { get; set; }
     public DateTime CreationTime { get; set; }
-    public string Message { get; set; } = string.Empty;
+    public string? Message { get; set; } 
 }

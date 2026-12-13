@@ -13,7 +13,7 @@ namespace MetroTicket.Services
     }
     public class BookTicketService : IBookTicketService
     {
-        private const int MaxCodeAttempts = 5;
+        private const int MaxCodeAttempts = 20;
         private const string TicketCodeChars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
         private readonly IBookTicketRepository _bookTicketRepository;
@@ -110,13 +110,22 @@ namespace MetroTicket.Services
 
         private static string GenerateTicketCode()
         {
-            Span<char> suffix = stackalloc char[6];
-            for (var i = 0; i < suffix.Length; i++)
+            var bdTime = DateTime.UtcNow.AddHours(6);
+            var epoch = new DateTime(2026, 1, 1);
+            var totalMinutes = (long)(bdTime - epoch).TotalMinutes;
+
+            Span<char> code = stackalloc char[6];
+
+            for (var i = 3; i >= 0; i--)
             {
-                suffix[i] = TicketCodeChars[RandomNumberGenerator.GetInt32(TicketCodeChars.Length)];
+                code[i] = TicketCodeChars[(int)(totalMinutes % TicketCodeChars.Length)];
+                totalMinutes /= TicketCodeChars.Length;
             }
 
-            return $"MRT-{suffix}";
+            code[4] = TicketCodeChars[RandomNumberGenerator.GetInt32(TicketCodeChars.Length)];
+            code[5] = TicketCodeChars[RandomNumberGenerator.GetInt32(TicketCodeChars.Length)];
+
+            return $"MRT-{code}";
         }
     }
 }

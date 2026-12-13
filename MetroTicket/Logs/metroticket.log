@@ -1,9 +1,17 @@
-2026-12-12 15:48:38,290 [10] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
-2026-12-12 16:36:46,309 [62] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
-2026-12-12 16:36:51,254 [62] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-554X32, OriginStationId=4, DestinationStationId=8, FareAmount=30, PaymentMethod=10
-2026-12-12 16:59:04,992 [9] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
-2026-12-12 16:59:13,873 [17] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
-2026-12-12 16:59:19,305 [10] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-6YYVK3, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
-2026-12-12 17:12:23,096 [10] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
-2026-12-12 17:32:59,831 [76] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
-2026-12-12 17:59:18,450 [24] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 09:45:59,254 [17] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 11cbb0fd
+2026-12-13 09:45:59,400 [15] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 09:46:01,363 [29] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 09:46:02,099 [25] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 09:46:02,522 [29] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 09:46:02,711 [12] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 10:40:59,020 [10] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 49a31ac5
+2026-12-13 10:40:59,142 [7] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 10:41:04,644 [21] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-8KTNT2, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-13 11:08:58,471 [16] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 604ffffe
+2026-12-13 11:09:02,038 [17] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 11:09:07,030 [29] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RHG79S, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-13 11:21:48,283 [10] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 22b257e1
+2026-12-13 11:21:48,402 [10] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 13:58:21,324 [16] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 3ccc99e0
+2026-12-13 13:58:21,494 [11] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 13:58:25,774 [22] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RHNGWQ, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
