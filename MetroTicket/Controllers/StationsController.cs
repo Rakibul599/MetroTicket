@@ -21,6 +21,7 @@ namespace MetroTicket.Controllers
             _perKmRate = configuration.GetValue<decimal?>("FareSettings:PerKmRate") ?? 5m;
         }
 
+        [HttpGet("/")]
         public async Task<IActionResult> Index()
         {
             ViewBag.MinimumFare = _minimumFare;
@@ -32,14 +33,14 @@ namespace MetroTicket.Controllers
                 _logger.Info($"Loaded {stations.Count} stations for Index page.");
                 //throw new Exception("Unwanted Exception");
                 return View(stations);
-            }
+        }
             catch (Exception ex)
             {
                 _logger.Error("Failed to load stations for Index page.", ex);
                 ViewBag.ErrorMessage = "Failed to load stations. Please try again later.";
                 return View(new List<Station>());
             }
-        }
+}
 
     }
 }

@@ -360,12 +360,14 @@
     }
 
     // Print ticket
-    // const btnPrintTicket = document.getElementById("btnPrintTicket");
-    // if (btnPrintTicket) {
-    //     btnPrintTicket.addEventListener("click", function () {
-    //         window.print();
-    //     });
-    // }
+    const btnPrintTicket = document.getElementById("btnPrintTicket");
+    if (btnPrintTicket) {
+        
+        btnPrintTicket.addEventListener("click", function () {
+            console.log("print");
+            // window.print();
+        });
+    }
 
     // Book a new ticket
     const btnNewTicket = document.getElementById("btnNewTicket");

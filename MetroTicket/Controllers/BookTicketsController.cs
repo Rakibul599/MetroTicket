@@ -7,6 +7,7 @@ namespace MetroTicket.Controllers
 {
     public class BookTicketsController : Controller
     {
+        
         private static readonly ILog _logger = LogManager.GetLogger(typeof(BookTicketsController));
         private readonly IBookTicketService _bookTicketService;
 
@@ -15,7 +16,7 @@ namespace MetroTicket.Controllers
             _bookTicketService = bookTicketService;
         }
 
-        [HttpPost]
+        [HttpPost("/BookTickets/Book")]
         public async Task<IActionResult> Book([FromBody] BookTicketRequest? request)
         {
             if (request == null || !ModelState.IsValid)

@@ -41,24 +41,9 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
-app.MapGet("/", () => Results.Redirect("/Stations"));
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Stations}/{action=Index}/{id?}")
-    .WithStaticAssets();
+
+app.MapControllers();
 app.MapRazorPages()
    .WithStaticAssets();
-app.MapFallback(context =>
-{
-    if (HttpMethods.IsGet(context.Request.Method) &&
-        !context.Request.Path.StartsWithSegments("/api"))
-    {
-        context.Response.Redirect("/Stations");
-        return Task.CompletedTask;
-    }
-
-    context.Response.StatusCode = StatusCodes.Status404NotFound;
-    return Task.CompletedTask;
-});
 
 app.Run();

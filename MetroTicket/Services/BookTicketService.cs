@@ -1,9 +1,11 @@
-using System.Security.Cryptography;
+using log4net;
+using MetroTicket.Controllers;
 using MetroTicket.DTOs;
 using MetroTicket.Enums;
 using MetroTicket.Models;
 using MetroTicket.Repositories;
 using Microsoft.Data.SqlClient;
+using System.Security.Cryptography;
 
 namespace MetroTicket.Services
 {
@@ -13,6 +15,7 @@ namespace MetroTicket.Services
     }
     public class BookTicketService : IBookTicketService
     {
+        private static readonly ILog _logger = LogManager.GetLogger(typeof(BookTicketsController));
         private const int MaxCodeAttempts = 20;
         private const string TicketCodeChars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -73,9 +76,10 @@ namespace MetroTicket.Services
                     created = await _bookTicketRepository.CreateAsync(ticket);
                     break;
                 }
-                catch (SqlException ex) when ((ex.Number == 2627 || ex.Number == 2601) && attempt < MaxCodeAttempts - 1)
+                catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601) 
                 {
                     // Retry if a generated ticketCode collides with an existing unique code.
+                    _logger.Warn($"Duplicate TicketCode '{ticket.TicketCode}' collided on attempt {attempt + 1}/{MaxCodeAttempts} (SQL Error: {ex.Number}). Retrying...");
                 }
             }
 

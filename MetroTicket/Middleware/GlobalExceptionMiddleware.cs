@@ -18,6 +18,7 @@ namespace MetroTicket.Middleware
         {
             try
             {
+                //Console.WriteLine($"Method: {context.Request.Method}, Path: {context.Request.Path}, Query: {context.Request.QueryString}");
                 await _next(context);
             }
             catch (Exception ex)
@@ -73,8 +74,7 @@ namespace MetroTicket.Middleware
 
         private static bool IsApiRequest(HttpRequest request)
         {
-            if (request.Path.StartsWithSegments("/api") ||
-                request.Path.StartsWithSegments("/BookTickets"))
+            if (request.Path.StartsWithSegments("/BookTickets"))
             {
                 return true;
             }

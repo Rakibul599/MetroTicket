@@ -15,3 +15,149 @@
 2026-12-13 13:58:21,324 [16] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 3ccc99e0
 2026-12-13 13:58:21,494 [11] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
 2026-12-13 13:58:25,774 [22] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RHNGWQ, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-13 16:13:46,002 [14] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: e025fb4f
+2026-12-13 16:13:46,131 [14] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:21:53,478 [12] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: c45e3f91
+2026-12-13 16:21:53,635 [10] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:22:43,734 [8] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 2ff7423d
+2026-12-13 16:23:08,031 [19] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:24:00,439 [3] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 4a736d9c
+2026-12-13 16:24:13,079 [20] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:26:07,930 [3] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 24451dcf
+2026-12-13 16:26:16,514 [12] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:26:19,643 [12] ERROR MetroTicket.Controllers.StationsController - Failed to load stations for Index page.
+System.Exception: Unwanted Exception
+   at MetroTicket.Controllers.StationsController.Index() in C:\Users\OPL\Desktop\Practice\MetroTicket\MetroTicket\Controllers\StationsController.cs:line 33
+2026-12-13 16:28:34,643 [16] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: e57d029f
+2026-12-13 16:37:16,777 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: f11f5cc1
+2026-12-13 16:37:17,025 [8] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:38:06,630 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 2c3169d9
+2026-12-13 16:38:06,791 [17] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:40:31,539 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 1705ebe2
+2026-12-13 16:40:31,694 [10] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:41:21,173 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 05062c36
+2026-12-13 16:41:21,332 [10] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:42:32,196 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: d362c1ad
+2026-12-13 16:42:32,354 [17] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-13 16:42:56,326 [28] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RHTLC9, OriginStationId=4, DestinationStationId=8, FareAmount=30, PaymentMethod=10
+2026-12-13 16:43:16,127 [11] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: a560284d
+2026-12-13 16:43:16,294 [15] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 09:12:34,870 [9] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 256e0acf
+2026-12-14 09:12:34,999 [9] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 10:02:21,114 [12] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 220bed47
+2026-12-14 10:02:21,309 [17] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 10:02:26,364 [28] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJT4D8, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-14 11:12:39,578 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 641c3f42
+2026-12-14 11:12:39,786 [12] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:12:45,338 [25] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJWAT7, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-14 11:22:02,652 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 5dc5d10c
+2026-12-14 11:22:02,837 [17] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:22:08,962 [29] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJWLBH, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-14 11:28:47,038 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 22ddb2ca
+2026-12-14 11:28:47,242 [17] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:29:14,804 [17] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 825226c8
+2026-12-14 11:29:15,025 [17] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:33:46,557 [11] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: ae3cbcbb
+2026-12-14 11:33:46,772 [11] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:33:52,097 [33] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJWX8J, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-14 11:34:44,540 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 0a0b3a59
+2026-12-14 11:34:44,683 [11] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:34:48,548 [39] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJWYPR, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-14 11:44:52,903 [11] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 7163ffc8
+2026-12-14 11:45:03,110 [21] ERROR MetroTicket.Controllers.StationsController - Failed to load stations for Index page.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open database "MetroRailDb1" requested by the login. The login failed.
+Login failed for user 'DESKTOP-UOHIGC6\OPL'.
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.Parser.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.Parser.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.Parser.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionOptions connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionOptions connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal..ctor(DbConnectionPoolIdentity identity, SqlConnectionOptions connectionOptions, TimeoutTimer timeout, SqlCredential credential, DbConnectionPoolGroupProviderInfo providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback, SspiContextProvider sspiContextProvider, ISqlClientMetrics metrics, RegisteredApplication registeredApplication)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(SqlConnectionOptions options, ConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreatePooledConnection(DbConnection owningConnection, IDbConnectionPool pool, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionInternal oldConnection, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, TimeoutTimer timeout, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, TimeoutTimer timeout, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at MetroTicket.Repositories.StationRepository.GetAllStation() in C:\Users\OPL\Desktop\Practice\MetroTicket\MetroTicket\Repositories\StationRepository.cs:line 26
+   at MetroTicket.Repositories.StationRepository.GetAllStation() in C:\Users\OPL\Desktop\Practice\MetroTicket\MetroTicket\Repositories\StationRepository.cs:line 35
+   at MetroTicket.Controllers.StationsController.Index() in C:\Users\OPL\Desktop\Practice\MetroTicket\MetroTicket\Controllers\StationsController.cs:line 31
+ClientConnectionId:aefd4350-4b09-46f5-ad2b-eb56e2f45041
+Error Number:4060,State:1,Class:11
+2026-12-14 11:46:03,816 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: cd30db48
+2026-12-14 11:49:12,923 [17] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: a8e4652a
+2026-12-14 11:49:26,394 [17] ERROR MetroTicket.Middleware.GlobalExceptionMiddleware - Unhandled exception on GET /
+Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open database "MetroRailDb1" requested by the login. The login failed.
+Login failed for user 'DESKTOP-UOHIGC6\OPL'.
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.Parser.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.Parser.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.Parser.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionOptions connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionOptions connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal..ctor(DbConnectionPoolIdentity identity, SqlConnectionOptions connectionOptions, TimeoutTimer timeout, SqlCredential credential, DbConnectionPoolGroupProviderInfo providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback, SspiContextProvider sspiContextProvider, ISqlClientMetrics metrics, RegisteredApplication registeredApplication)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(SqlConnectionOptions options, ConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreatePooledConnection(DbConnection owningConnection, IDbConnectionPool pool, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionInternal oldConnection, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, TimeoutTimer timeout, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, TimeoutTimer timeout, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at MetroTicket.Repositories.StationRepository.GetAllStation() in C:\Users\OPL\Desktop\Practice\MetroTicket\MetroTicket\Repositories\StationRepository.cs:line 26
+   at MetroTicket.Repositories.StationRepository.GetAllStation() in C:\Users\OPL\Desktop\Practice\MetroTicket\MetroTicket\Repositories\StationRepository.cs:line 35
+   at MetroTicket.Controllers.StationsController.Index() in C:\Users\OPL\Desktop\Practice\MetroTicket\MetroTicket\Controllers\StationsController.cs:line 31
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at MetroTicket.Middleware.GlobalExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Users\OPL\Desktop\Practice\MetroTicket\MetroTicket\Middleware\GlobalExceptionMiddleware.cs:line 21
+ClientConnectionId:eb770fe2-027a-40b5-a50c-573e853d5db4
+Error Number:4060,State:1,Class:11
+2026-12-14 11:55:33,377 [14] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: beb952c2
+2026-12-14 11:55:33,577 [14] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:58:58,234 [12] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 6545a310
+2026-12-14 11:58:58,435 [8] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:59:05,744 [11] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 9f214b47
+2026-12-14 11:59:05,867 [11] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:59:14,158 [33] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:59:15,738 [7] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:59:15,942 [33] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 11:59:22,697 [21] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJXR5M, OriginStationId=1, DestinationStationId=7, FareAmount=40, PaymentMethod=10
+2026-12-14 12:00:56,121 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 74c8ee1c
+2026-12-14 12:00:56,290 [15] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 12:01:07,354 [33] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 12:01:22,488 [38] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJXTWR, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-14 12:01:45,433 [36] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJXTZF, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-14 12:03:11,742 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 1a943698
+2026-12-14 12:03:11,972 [15] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 12:03:27,780 [22] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 12:03:52,417 [37] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJXVXB, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-14 12:25:54,978 [10] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 9c31fc50
+2026-12-14 12:25:55,102 [10] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 12:27:34,296 [11] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 12:27:42,767 [18] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 12:27:59,000 [41] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJYM8P, OriginStationId=1, DestinationStationId=8, FareAmount=40, PaymentMethod=10
+2026-12-14 14:46:45,179 [15] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 979777a0
+2026-12-14 14:46:45,344 [12] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 16:01:09,336 [7] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: 3c2cccc9
+2026-12-14 16:01:09,473 [7] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 16:01:21,533 [34] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJ7BFT, OriginStationId=1, DestinationStationId=8, FareAmount=50, PaymentMethod=10
+2026-12-14 16:24:41,195 [18] INFO  MetroTicket.Controllers.StationsController - [DbConnectionFactory] Instance Total: 1 | ID: aa5980d7
+2026-12-14 16:24:41,354 [18] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
+2026-12-14 16:24:54,191 [11] INFO  MetroTicket.Controllers.BookTicketsController - Ticket booked successfully. TicketCode=MRT-RJ72PJ, OriginStationId=8, DestinationStationId=2, FareAmount=70, PaymentMethod=10
+2026-12-14 16:25:06,869 [39] INFO  MetroTicket.Controllers.StationsController - Loaded 6 stations for Index page.
